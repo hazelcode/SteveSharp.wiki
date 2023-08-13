@@ -42,3 +42,27 @@ public class Program {
 ```
 
 Now you have your project ready for code!
+
+# Create a Function
+
+Now that you have your project code ready, let's create a function.
+To create a new function, you need to create a `Function` reference with a name, for example, the function name
+```csharp
+Function Load = new Function();
+```
+And then, provide the path of the function
+```csharp
+Function Load = new Function("data/stevesharp/functions/load.mcfunction");
+```
+**Pro Tip**: You can reference a namespaced function with the `GetFunctionPath()` method of a `FileOrganizer` reference
+```csharp
+FileOrganizer FO = new FileOrganizer();
+Function Load = new Function(FO.GetFunctionPath("stevesharp:load"));
+```
+**Pro Tip**: You can optionally add an initial command
+```csharp
+FileOrganizer FO = new FileOrganizer();
+Function Load = new Function(FO.GetFunctionPath("stevesharp:load"), "say Hello!");
+```
+
+Now you have created a function with SteveSharp!

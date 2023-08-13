@@ -41,4 +41,4 @@ public class Program {
 }
 ```
 
-Now you have your project ready for use!
+Now you have your project ready for code!

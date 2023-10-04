@@ -81,24 +81,60 @@ Load.WriteAllCommands(
     }
 );
 ```
-There are so much methods to write your commands, for example:
+There are so much methods to write your commands, but you will need to import the `SteveSharp.Core` using
+For example:
 ```mcfunction
 execute as @a at @s run say Hello World!
 execute as @a at @s run kill @s
 ```
 You will write something like this:
 ```csharp
-Load.WriteAllCommands(
-    new string[] {
-        Execute.Write(
-            Execute.Asat(Entity.Everyone),
-            new string[] {
-                Chat.Say("Hello World!"),
-                Entity.Kill(Entity.Self)
-            }
-        )
+Function Load = new Function("data/stevesharp/functions/load.mcfunction");
+            Load.WriteAllCommands(
+                new string[] {
+                    Execute.Write(
+                        Execute.Asat(Entity.Everyone),
+                        new string[] {
+                            Chat.Say("Hello World!"),
+                            Entity.Kill(Entity.Self)
+                        }
+                    )
+                }
+            );
+```
+
+Finally, the entire code will look something like this:
+
+```csharp
+using SteveSharp;
+using SteveSharp.Core;
+
+namespace Example {
+    public class Program {
+        public static void Main() {
+            Project p = new Project(
+                name: "SteveSharp Project",
+                description: "This is a SteveSharp Project",
+                id: "stevesharp",
+                pack_format: 15,
+                load: "load",
+                main: "main"
+            );
+            Function Load = new Function("data/stevesharp/functions/load.mcfunction");
+            Load.WriteAllCommands(
+                new string[] {
+                    Execute.Write(
+                        Execute.Asat(Entity.Everyone),
+                        new string[] {
+                            Chat.Say("Hello World!"),
+                            Entity.Kill(Entity.Self)
+                        }
+                    )
+                }
+            );
+        }
     }
-);
+}
 ```
 
 Now you have created and written a function with SteveSharp!

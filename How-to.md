@@ -90,17 +90,17 @@ execute as @a at @s run kill @s
 You will write something like this:
 ```csharp
 Function Load = new Function("data/stevesharp/functions/load.mcfunction");
-            Load.WriteAllCommands(
-                new string[] {
-                    Execute.Write(
-                        Execute.Asat(Entity.Everyone),
-                        new string[] {
-                            Chat.Say("Hello World!"),
-                            Entity.Kill(Entity.Self)
-                        }
-                    )
-                }
-            );
+Load.WriteAllCommands(
+    new string[] {
+        Execute.Write(
+            Execute.Asat(Entity.Everyone),
+            new string[] {
+                Chat.Say("Hello World!"),
+                Entity.Kill(Entity.Self)
+            }
+        )
+    }
+);
 ```
 
 Finally, the entire code will look something like this:

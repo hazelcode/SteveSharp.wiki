@@ -86,7 +86,7 @@ Chat.Out(
 [SteveSharp.Core.Score](https://github.com/hazelcode/SteveSharp/blob/main/Core/Score.cs)  
 
 **Outside the function**, add this code to declare your scoreboard, this will initialize your scoreboard object in the code.
-Please specify id at least. If is `dummy` type, skip the `type` parameter, and if your scoreboard includes a name, specify the name parameter
+Please specify the `id` parameter at least. If is `dummy` type, skip the `type` parameter, else, specify that parameter, and if your scoreboard includes a name, also specify the `name` parameter
 ```csharp
 Score MyScore = new Score("myScore");
 ```

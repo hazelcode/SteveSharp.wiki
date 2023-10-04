@@ -7,6 +7,9 @@ The commands will be written inside of [functions](https://github.com/hazelcode/
 
 # /say
 
+**Classes references:**  
+[SteveSharp.Core.Chat](https://github.com/hazelcode/SteveSharp/blob/main/Core/Chat.cs)  
+
 You can execute `/say` by calling the `Chat.Say()` method
 
 For example:
@@ -19,6 +22,10 @@ say Hello World!
 ```
 
 # /tellraw
+
+**Classes references:**  
+[SteveSharp.Core.Chat](https://github.com/hazelcode/SteveSharp/blob/main/Core/Chat.cs)  
+[SteveSharp.JsonShapes.TextComponent](https://github.com/hazelcode/SteveSharp/blob/main/JsonShapes/TextComponent)  
 
 This is a more complicated instruction, you can check the [TextComponent](https://github.com/hazelcode/SteveSharp/blob/main/JsonShapes/TextComponent.cs) class to write the message structure.
 

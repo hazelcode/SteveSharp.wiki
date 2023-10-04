@@ -103,6 +103,10 @@ MyFunction.WriteAllCommands(
     }
 );
 ```
+Result:
+```mcfunction
+scoreboard objectives add myScore dummy
+```
 You can add multiple objectives in a single instruction calling the `Score.AddObjectives()` method
 ```csharp
 MyFunction.WriteAllCommands(
@@ -116,6 +120,12 @@ MyFunction.WriteAllCommands(
         )
     }
 );
+```
+Result:
+```mcfunction
+scoreboard objectives add my dummy
+scoreboard objectives add three deathCount
+scoreboard objectives add scoreboards used:warped_fungus_on_a_stick
 ```
 but will be a trouble later when you will work using that scoreboards and will be illegible, I recommend declaring all the scoreboards before, and then execute the single instruction:
 ```csharp

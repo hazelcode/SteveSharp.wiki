@@ -1,5 +1,8 @@
 # Create a Project
 
+**Classes references:**  
+[SteveSharp.Project](https://github.com/hazelcode/SteveSharp/blob/main/Project.cs)
+
 At your Program class, use the `using SteveSharp` to create a SteveSharp reference, then create a `Project` reference with a name, for example:
 ```csharp
 using SteveSharp;
@@ -49,6 +52,10 @@ Now you have your project ready for code!
 
 # Create a Function
 
+**Classes references:**  
+[Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)  
+[FileOrganizer](https://github.com/hazelcode/SteveSharp/blob/main/FileOrganizer.cs)  
+
 Now that you have your project code ready, let's create a function.
 To create a new function, you need to create a `Function` reference with a name, for example, the function name
 ```csharp
@@ -69,6 +76,13 @@ Function Load = new Function(FO.GetFunctionPath("stevesharp:load"), "say Hello!"
 ```
 
 ## Write a Function
+
+**Classes references:**  
+[SteveSharp.Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)  
+[SteveSharp.FileOrganizer](https://github.com/hazelcode/SteveSharp/blob/main/FileOrganizer.cs)  
+[SteveSharp.Core.Execute](https://github.com/hazelcode/SteveSharp/blob/main/Core/Execute.cs)  
+[SteveSharp.Core.Entity](https://github.com/hazelcode/SteveSharp/blob/main/Core/Entity.cs)  
+[SteveSharp.Core.Chat](https://github.com/hazelcode/SteveSharp/blob/main/Core/Chat.cs)  
 
 You have created a function, now you will write your commands in a function.
 

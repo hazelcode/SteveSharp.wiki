@@ -53,8 +53,8 @@ Now you have your project ready for code!
 # Create a Function
 
 **Classes references:**  
-[Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)  
-[FileOrganizer](https://github.com/hazelcode/SteveSharp/blob/main/FileOrganizer.cs)  
+[SteveSharp.Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)  
+[SteveSharp.FileOrganizer](https://github.com/hazelcode/SteveSharp/blob/main/FileOrganizer.cs)  
 
 Now that you have your project code ready, let's create a function.
 To create a new function, you need to create a `Function` reference with a name, for example, the function name

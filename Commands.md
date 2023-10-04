@@ -93,7 +93,7 @@ Score MyScore = new Score("myScore");
 
 ## objectives
 ### add
-To add the function, you will need to initialize your scoreboard object and add the `AddObjective()` method of your scoreboard.
+**Outside the function**, to add the function, you will need to initialize your scoreboard object and **inside the function**, add the `AddObjective()` method of your scoreboard.
 Example:
 ```csharp
 Score MyScore = new Score("myScore");

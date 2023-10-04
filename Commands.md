@@ -79,3 +79,58 @@ Chat.Out(
     }
 )
 ```
+
+# /scoreboard
+
+**Classes references:**  
+[SteveSharp.Core.Score](https://github.com/hazelcode/SteveSharp/blob/main/Core/Score.cs)  
+
+**Outside the function**, add this code to declare your scoreboard, this will initialize your scoreboard object in the code.
+Please specify id at least. If is `dummy` type, skip the `type` parameter, and if your scoreboard includes a name, specify the name parameter
+```csharp
+Score MyScore = new Score("myScore");
+```
+
+## objectives
+### add
+To add the function, you will need to initialize your scoreboard object and add the `AddObjective()` method of your scoreboard.
+Example:
+```csharp
+Score MyScore = new Score("myScore");
+MyFunction.WriteAllCommands(
+    new string[]{
+        MyScore.AddObjective()
+    }
+);
+```
+You can add multiple objectives in a single instruction calling the `Score.AddObjectives()` method
+```csharp
+MyFunction.WriteAllCommands(
+    new string[]{
+        Score.AddObjectives(
+            new Score[]{
+                new Score("my"),
+                new Score("three", "deathCount"),
+                new Score("scoreboards", "used:warped_fungus_on_a_stick")
+            }
+        )
+    }
+);
+```
+but will be a trouble later when you will work using that scoreboards and will be illegible, I recommend declaring all the scoreboards before, and then execute the single instruction:
+```csharp
+Score My = new Score("my");
+Score Three = new Score("three", "deathCount");
+Score Scoreboards = new Score("scoreboards", "used:warped_fungus_on_a_stick");
+MyFunction.WriteAllCommands(
+    new string[]{
+        Score.AddObjectives(
+            new Score[]{
+                My,
+                Three,
+                Scoreboards
+            }
+        )
+    }
+);
+```

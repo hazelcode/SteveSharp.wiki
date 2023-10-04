@@ -25,7 +25,7 @@ say Hello World!
 
 **Classes references:**  
 [SteveSharp.Core.Chat](https://github.com/hazelcode/SteveSharp/blob/main/Core/Chat.cs)  
-[SteveSharp.JsonShapes.TextComponent](https://github.com/hazelcode/SteveSharp/blob/main/JsonShapes/TextComponent)  
+[SteveSharp.JsonShapes.TextComponent](https://github.com/hazelcode/SteveSharp/blob/main/JsonShapes/TextComponent.cs)  
 
 This is a more complicated instruction, you can check the [TextComponent](https://github.com/hazelcode/SteveSharp/blob/main/JsonShapes/TextComponent.cs) class to write the message structure.
 

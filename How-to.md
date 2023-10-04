@@ -58,10 +58,9 @@ And then, provide the path of the function
 ```csharp
 Function Load = new Function("data/stevesharp/functions/load.mcfunction");
 ```
-**Pro Tip**: You can reference a namespaced function with the `GetFunctionPath()` method of a `FileOrganizer` reference
+**Pro Tip**: You can reference a namespaced function with the `FileOrganizer.GetFunctionPath()` method
 ```csharp
-FileOrganizer FO = new FileOrganizer();
-Function Load = new Function(FO.GetFunctionPath("stevesharp:load"));
+Function Load = new Function(FileOrganizer.GetFunctionPath("stevesharp:load"));
 ```
 **Pro Tip**: You can optionally add an initial command
 ```csharp
@@ -69,4 +68,37 @@ FileOrganizer FO = new FileOrganizer();
 Function Load = new Function(FO.GetFunctionPath("stevesharp:load"), "say Hello!");
 ```
 
-Now you have created a function with SteveSharp!
+## Write a Function
+
+You have created a function, now you will write your commands in a function.
+
+How can you write a function? with the `WriteAllCommands` method of your function, and then, write multiple commands in a string array:
+
+```csharp
+Load.WriteAllCommands(
+    new string[] {
+        "say Hello World!"
+    }
+);
+```
+There are so much methods to write your commands, for example:
+```mcfunction
+execute as @a at @s run say Hello World!
+execute as @a at @s run kill @s
+```
+You will write something like this:
+```csharp
+Load.WriteAllCommands(
+    new string[] {
+        Execute.Write(
+            Execute.Asat(Entity.Everyone),
+            new string[] {
+                Chat.Say("Hello World!"),
+                Entity.Kill(Entity.Self)
+            }
+        )
+    }
+);
+```
+
+Now you have created and written a function with SteveSharp!

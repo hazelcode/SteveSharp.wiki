@@ -134,3 +134,9 @@ MyFunction.WriteAllCommands(
     }
 );
 ```
+Result:
+```mcfunction
+scoreboard objectives add my dummy
+scoreboard objectives add three deathCount
+scoreboard objectives add scoreboards used:warped_fungus_on_a_stick
+```

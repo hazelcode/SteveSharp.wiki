@@ -120,7 +120,7 @@ namespace Example {
                 load: "load",
                 main: "main"
             );
-            Function Load = new Function("data/stevesharp/functions/load.mcfunction");
+            Function Load = new Function(FileOrganizer.GetFunctionPath("stevesharp:load"));
             Load.WriteAllCommands(
                 new string[] {
                     Execute.Write(

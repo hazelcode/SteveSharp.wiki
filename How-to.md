@@ -103,7 +103,7 @@ execute as @a at @s run kill @s
 ```
 You will write something like this:
 ```csharp
-Function Load = new Function("data/stevesharp/functions/load.mcfunction");
+Function Load = new Function(FileOrganizer.GetFunctionPath("stevesharp:load"));
 Load.WriteAllCommands(
     new string[] {
         Execute.Write(

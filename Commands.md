@@ -1,7 +1,7 @@
 # Note
 We will include the `SteveSharp.Core` using for all the commands.
 
-You might have a [Project](https://github.com/hazelcode/SteveSharp/wiki/How-to#create-a-project) created.
+You must have a [Project](https://github.com/hazelcode/SteveSharp/wiki/How-to#create-a-project) created.
 
 The commands will be written inside of [functions](https://github.com/hazelcode/SteveSharp/wiki/How-to#write-a-function).
 

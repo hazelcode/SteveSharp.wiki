@@ -25,9 +25,13 @@ Then, provide this arguments:
 
 `pack_format`: The pack format for the `pack.mcmeta` metadata file.
 
-`load`: The function name for the Minecraft's `load.json` tag file
+`load`: The function name for the Minecraft's `load.json` tag file. This is the load function for the project.
 
-`main`: The function name for the Minecraft's `tick.json` tag file
+`main`: The function name for the Minecraft's `tick.json` tag file. This is the main function for the project.
+
+`functions`: All your functions for your datapack!
+
+`matrix`: A matrix of functions, if you want to create sequences of functions, be creative!
 
 ```csharp
 using SteveSharp;
@@ -40,8 +44,16 @@ namespace Example {
                 description: "This is a SteveSharp Project",
                 id: "stevesharp",
                 pack_format: 15,
-                load: "load",
-                main: "main"
+                load: new Function(
+                    name: "stevesharp:load",
+                    body: new List<string> {}
+                )
+                main: new Function(
+                    name: "stevesharp:load",
+                    body: new List<string> {}
+                ),
+                functions: new List<Function> {},
+                matrix: new List<List<Function>> {}
             );
         }
     }
@@ -53,29 +65,68 @@ Now you have your project ready for code!
 # Create a Function
 
 **Classes references:**  
-[SteveSharp.Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)  
-[SteveSharp.FileOrganizer](https://github.com/hazelcode/SteveSharp/blob/main/FileOrganizer.cs)  
+[SteveSharp.Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)
 
 Now that you have your project code ready, let's create a function.
-To create a new function, you need to create a `Function` reference with a name, for example, the function name
+To create a new function, the project supports function nesting. For example, the parameter "load" of the project is a function.
+First, provide the `name` field for the function, for example: "stevesharp:load"
 ```csharp
-Function Load = new Function();
+Project p = new Project(
+    name: "SteveSharp Project",
+    description: "This is a SteveSharp Project",
+    id: "stevesharp",
+    pack_format: 15,
+    load: new Function(
+        name: "stevesharp:load",
+        ...
 ```
-And then, provide the path of the function
+And then, in the `body` parameter of the function, provide a list of strings, because inside of the function, we are writing lines of code, which are strings.
 ```csharp
-Function Load = new Function("data/stevesharp/functions/load.mcfunction");
+Project p = new Project(
+    name: "SteveSharp Project",
+    description: "This is a SteveSharp Project",
+    id: "stevesharp",
+    pack_format: 15,
+    load: new Function(
+        name: "stevesharp:load",
+        body: List<string> {}
+    )
+);
 ```
-**Pro Tip**: You can reference a namespaced function with the `FileOrganizer.GetFunctionPath()` method
+**Pro Tip**: You can create more functions in the `functions` field of your project!
 ```csharp
-Function Load = new Function(FileOrganizer.GetFunctionPath("stevesharp:load"));
+Project p = new Project(
+    ...
+    functions: new List<Function> {
+        new Function(
+            name: "stevesharp:my_function",
+            body: new List<string> {
+                Chat.Say("Hello World!")
+            }
+        )
+    }
+);
 ```
-**Pro Tip**: You can optionally add an initial command
+**Pro Tip**: You can create a matrix of functions, or a sequence of functions!
 ```csharp
-FileOrganizer FO = new FileOrganizer();
-Function Load = new Function(FO.GetFunctionPath("stevesharp:load"), "say Hello!");
+Project p = new Project(
+    ...
+    matrix: new List<List<Function>> {
+        For.Functions(
+            from: 1,
+            to: 15,
+            block: (i) => new Function(
+                name: "stevesharp:my_function_"+i,
+                body: new List<string> {
+                    Chat.Say("Command for function "+i)
+                }
+            )
+        )
+    }
+);
 ```
 
-## Write a Function
+## Type commands in a function
 
 **Classes references:**  
 [SteveSharp.Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)  
@@ -86,13 +137,16 @@ Function Load = new Function(FO.GetFunctionPath("stevesharp:load"), "say Hello!"
 
 You have created a function, now you will write your commands in a function.
 
-How can you write a function? with the `WriteAllCommands` method of your function, and then, write multiple commands in a string array:
+How? In the body you can provide all the commands you want!
 
 ```csharp
-Load.WriteAllCommands(
-    new string[] {
-        "say Hello World!"
+...
+new Function(
+    name: "stevesharp:my_new_function",
+    body: new List<string> {
+        Chat.Say("My first function!")
     }
+)
 );
 ```
 There are so much methods to write your commands, but you will need to import the `SteveSharp.Core` using
@@ -103,18 +157,18 @@ execute as @a at @s run kill @s
 ```
 You will write something like this:
 ```csharp
-Function Load = new Function(FileOrganizer.GetFunctionPath("stevesharp:load"));
-Load.WriteAllCommands(
-    new string[] {
+...
+new Function(
+    name: "stevesharp:my_commands",
+    body: new List<string> {
         Execute.Write(
-            Execute.Asat(Entity.Everyone),
+            Execute.Asat(Entity.Everyone()),
             new string[] {
-                Chat.Say("Hello World!"),
-                Entity.Kill(Entity.Self)
+                Entity.Kill(Entity.Self())
             }
         )
     }
-);
+)
 ```
 
 Finally, the entire code will look something like this:
@@ -123,32 +177,55 @@ Finally, the entire code will look something like this:
 using SteveSharp;
 using SteveSharp.Core;
 
-namespace Example {
-    public class Program {
-        public static void Main() {
-            Project p = new Project(
-                name: "SteveSharp Project",
-                description: "This is a SteveSharp Project",
-                id: "stevesharp",
-                pack_format: 15,
-                load: "load",
-                main: "main"
-            );
-            Function Load = new Function(FileOrganizer.GetFunctionPath("stevesharp:load"));
-            Load.WriteAllCommands(
-                new string[] {
-                    Execute.Write(
-                        Execute.Asat(Entity.Everyone),
-                        new string[] {
-                            Chat.Say("Hello World!"),
-                            Entity.Kill(Entity.Self)
+class Program {
+    static void Main() {
+        new Project(
+            name: "SteveSharp Project",
+            description: "This is a SteveSharp Project",
+            id: "stevesharp",
+            pack_format: 15,
+            load: new Function(
+                name: "stevesharp:load",
+                body: new List<string>{}
+            ),
+            main: new Function(
+                name: "stevesharp:main",
+                body: new List<string>{}
+            ),
+            functions: new List<Function> {
+                new Function(
+                    name: "stevesharp:my_function",
+                    body: new List<string> {
+                        Chat.Say("Hello World!")
+                    }
+                ),
+                new Function(
+                    name: "stevesharp:my_commands",
+                    body: new List<string> {
+                        Execute.Write(
+                            Execute.Asat(Entity.Everyone()),
+                            new string[] {
+                                Entity.Kill(Entity.Self())
+                            }
+                        )
+                    }
+                )
+            },
+            matrix: new List<List<Function>> {
+                For.Functions(
+                    from: 1,
+                    to: 15,
+                    block: (i) => new Function(
+                        name: "stevesharp:my_function_"+i,
+                        body: new List<string> {
+                            Chat.Say("Command for function "+i)
                         }
                     )
-                }
-            );
-        }
+                )
+            }
+        );
     }
 }
 ```
 
-Now you have created and written a function with SteveSharp!
+Now you have learned SteveSharp!

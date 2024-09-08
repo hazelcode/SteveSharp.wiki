@@ -129,8 +129,7 @@ Project p = new Project(
 ## Type commands in a function
 
 **Classes references:**  
-[SteveSharp.Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)  
-[SteveSharp.FileOrganizer](https://github.com/hazelcode/SteveSharp/blob/main/FileOrganizer.cs)  
+[SteveSharp.Function](https://github.com/hazelcode/SteveSharp/blob/main/Function.cs)   
 [SteveSharp.Core.Execute](https://github.com/hazelcode/SteveSharp/blob/main/Core/Execute.cs)  
 [SteveSharp.Core.Entity](https://github.com/hazelcode/SteveSharp/blob/main/Core/Entity.cs)  
 [SteveSharp.Core.Chat](https://github.com/hazelcode/SteveSharp/blob/main/Core/Chat.cs)  
